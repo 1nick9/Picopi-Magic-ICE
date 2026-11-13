@@ -4,7 +4,7 @@ Top note i vibe coded this port, wasnt as simple as feed it the code and done, h
 IMPORTANT!!! also powered it from 5v with diode so won't back feed to console. IMPORTANT!!!
 
 
-dragon (dragon mecha will most likely need flipflop) and v9 bios patch routine is not working current code base. WIP to get 100% as feel like messing with it. 
+dragon (dragon mecha will most likely need flipflop) routine is not working current code base. WIP to get 100% as feel like messing with it. decka bios patches work assumption all other bios paths be right.
 
 expect bugs outside of test unit case for ice. its vibed n took bit to get it operating as should in one test unit
 
