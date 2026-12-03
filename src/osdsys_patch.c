@@ -57,8 +57,8 @@ ice_st_t ps2_mode_start(bool skip_psx_check)
     } else if (st.bios_rev == '0') {                   /* V12_CONSOLE_20_BIOS */
         st.v10_flag = true; st.v12_flag = true;
         osd = osd_v12;  osd_len = sizeof osd_v12;  dc3 = 124; dc4 = 169;
-    } else if (st.bios_rev == '2') {                   /* V14_CONSOLE_22_BIOS */
-        st.v10_flag = true; st.v14_flag = true;
+    } else if (st.v14_flag) {                   /* V14_CONSOLE_22_BIOS /fix for 2.3+ bios as prior only work 2.2 for decka then fall over to v5678*/
+        st.v10_flag = true;
         osd = osd_v14;  osd_len = sizeof osd_v14;  dc3 = 212; dc4 = 169;
     } else {                                           /* V5-V8 */
         osd = osd_v5v8; osd_len = sizeof osd_v5v8; dc3 = 48;  dc4 = 125;
