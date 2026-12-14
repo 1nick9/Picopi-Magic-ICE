@@ -118,7 +118,6 @@ On the Pico / YD-RP2040 header. They are read once at power-on.
 - With the default build the Y-fix is on; the bridge turns it off.
 - The Y-fix bridge cannot be used in a paired flip-flop build, where GP26 is
   `/1R`.
-- Keep the pin 31 wire clear of pin 30 (RUN).
 
 ## Building
 
