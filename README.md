@@ -14,7 +14,7 @@ Mechacon names used here: **SPC** = SPC970 consoles (v1-v8),
 
 ## Untested Console version
 
-v1-2 and v9-13 assumption is will work fine using config for SPC or Dragon mechacon as all that changes is the Patch data utilities same syncs for v1-8 v9+ (v14 extra steps and all tested) safe bet they pooled correctly. Also only pal Dragon tested, jumpers do change region as expected safe bet work though as same patch just different bytes sent and pooled correctly along with a SPC jpn worked no worries.
+v1-2 v4 and v9-13 assumption is will work fine using config for SPC or Dragon mechacon as all that changes is the Patch data utilities same syncs for v1-8 v9+ (v14 extra steps and all tested) safe bet they pooled correctly. Also only pal Dragon tested, jumpers do change region as expected safe bet work though as same patch just different bytes sent and pooled correctly along with a SPC jpn worked no worries.
 
 ## Features
 
