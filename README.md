@@ -26,6 +26,15 @@ v1-2 v4 and v9-13 assumption is will work fine using config for SPC or Dragon me
 - Auto-reset into PS1 mode when no PS2 logo is found (F=TR or RSTBUMP)
 - Optional solder bridges for region and the 75k PS1 Y-fix
 
+## BOOTMODES
+
+| Item | Bootmode |
+|---|---|
+| Autoboot | Tap reset, will boot. If PS1/DVD will reboot into PS1/DVD mode |
+| PS1/DVD | Hold reset 2 seconds from standby (fat till blue eject on) |
+| Disable | Hold reset for 4 seconds (stays disabled till put into standby) |
+| DEV1 | Hold reset for 4 seconds followed by tap of reset within 10 seconds |
+
 ## Which build
 
 | # | Console | Board | Mechacon A | Reset | Drive on the bus |
