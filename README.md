@@ -12,6 +12,10 @@ in the C sources quote the asm labels they implement.
 Mechacon names used here: **SPC** = SPC970 consoles (v1-v8),
 **Dragon** = Dragon consoles (v9 and later).
 
+## Untested Console version
+
+v1-2 and v9-13 assumption is will work fine using config for SPC or Dragon mechacon as all that changes is the Patch data utilities same syncs for v1-8 v9+ (v14 extra steps and all tested) safe bet they pooled correctly. Also only pal Dragon tested, jumpers do change region as expected safe bet work though as same patch just different bytes sent and pooled correctly along with a SPC jpn worked no worries.
+
 ## Features
 
 - PS2: OSDSYS patch, xcdvdman `CdCheck` patch, PS2 logo patch, mechacon
@@ -36,7 +40,7 @@ Mechacon names used here: **SPC** = SPC970 consoles (v1-v8),
   least B and I). **3 / 3.1 is recommended** and uses the full Pico.
 - **SPC:** one GPIO per line wins the bus, so the small Tiny is enough. F=TR
   needs no add-on circuit, only passive parts.
-- The Dragon 1 and 2 builds may also work on SPC consoles (untested).
+- The Dragon 1 build may also work on SPC consoles (untested). For full size picopi on SPC follow tiny config just change board (optional to set GPIO pairs)
 
 ## Prebuilt firmware
 
