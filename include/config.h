@@ -56,6 +56,9 @@
 #if ICE_REGION_JUMPERS && !defined(REGION_USA_PIN)
 #error "ICE_REGION_JUMPERS needs ICE_BOARD=pico or yd_rp2040"
 #endif
+#ifndef ICE_PS1_SCEX_STOP_BURSTS
+#define ICE_PS1_SCEX_STOP_BURSTS 0
+#endif
 #ifndef ICE_YFIX_JUMPER
 #define ICE_YFIX_JUMPER 0         /* CMake ICE_YFIX_JUMPER: bridge YFIX_PIN to GND */
 #endif
