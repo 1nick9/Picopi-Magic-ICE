@@ -17,4 +17,4 @@ Wiring and parts: see ../README.md.
   _nodebug  normal install
   _debug    USB serial log, testing only (can cause missed patches)
 
-All files include the v14 NTSC PS1 Y-fix table fix (byte $78, was $5C).
+All files in updated include the v14 NTSC PS1 Y-fix table fix (byte $78, was $5C).
