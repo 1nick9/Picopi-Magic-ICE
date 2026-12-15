@@ -106,6 +106,10 @@ option(ICE_YFIX_JUMPER "Solder bridge flips the PS1 75K Y-fix setting"     ON)
 option(ICEFINALDEV1   "ICE Final dev1 patch (OFF = H2O dev1)"              OFF)
 
 # --- debug / test ---
+# PS1 mode: the SX28 keeps sending SCEx for ever once the PS1 logo is patched.
+# Number of SCEx bursts (about 0.26 s each, 40 = ~10 s) after which the chip
+# stops and sleeps instead.  0 = never, as the SX28.  RESET or the tray wakes it.
+set(ICE_PS1_SCEX_STOP_BURSTS "0" CACHE STRING "PS1: stop SCEx and sleep after this many bursts of the logo run (0 = never)")
 option(ICE_DEBUG        "USB serial debug log"                             OFF)
 option(ICE_FORMAT_CHECK "Check DBG() formats (compile only)"               OFF)
 # DIRECT debug read-back at A rising.  Costs CPU on every strobe.  Always off with PAIRS.
@@ -271,6 +275,10 @@ endif()
 ice_flag(ICE_MECH_PAIRS    MECH_PAIRS)
 ice_flag(ICE_REGION_JUMPERS ICE_REGION_JUMPERS)
 ice_flag(ICE_YFIX_JUMPER    ICE_YFIX_JUMPER)
+if(NOT ICE_PS1_SCEX_STOP_BURSTS MATCHES "^[0-9]+$")
+    message(FATAL_ERROR "ICE_PS1_SCEX_STOP_BURSTS must be a whole number")
+endif()
+ice_define(ICE_PS1_SCEX_STOP_BURSTS=${ICE_PS1_SCEX_STOP_BURSTS})
 if(ICE_MECH_PAIRS OR NOT ICE_RISE_TRACE)
     ice_define(ICE_RISE_TRACE=0)
 endif()
