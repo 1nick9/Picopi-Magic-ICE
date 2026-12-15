@@ -163,6 +163,15 @@ build folder remembers old values, so delete it after changing a default.
 
 Timing constants are in `include/config.h`, pin maps in `include/boards/`.
 
+## Stop SCEx after a while
+
+Useful for v12 where lens fits in ps1 mode running ps1, guess seemed to pay off the v12 doesn't like constant scex flood. 40 is what set in test n run fine, till scex burst stops lens will fit. Play with values for your use. Perhaps useful for v3 as noted same alike lens fit with ice (Unable to test currently). Can be set for any model use.
+
+The SX28 sends SCEx for ever once the PS1 logo is patched. `-DICE_PS1_SCEX_STOP_BURSTS=40`
+makes the chip stop after 40 bursts (about 10 s) of that and sleep (RESET press or
+tray wakes it). Default 0 = never, as the SX28. Counted from the first burst after
+the logo patch.
+
 ## Debug log
 
 `_debug` builds print over USB serial (any terminal, 115200): build options,
