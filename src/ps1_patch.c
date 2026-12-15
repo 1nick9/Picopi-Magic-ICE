@@ -37,6 +37,13 @@ ice_st_t ps1_mode_start_patch(void)
                     "progress every 40 bursts (~10 s)");
             else if (bursts % 40 == 0)
                 DBG("SCEx: %u bursts sent", (unsigned)bursts);
+#if ICE_PS1_SCEX_STOP_BURSTS > 0
+            /* bursts counts from the first one after the PS1 logo patch */
+            if (bursts >= ICE_PS1_SCEX_STOP_BURSTS) {
+                DBG("SCEx: %u bursts after the logo patch -> sleep", (unsigned)bursts);
+                return ST_SLEEP;
+            }
+#endif
             continue;
         }
         break;
