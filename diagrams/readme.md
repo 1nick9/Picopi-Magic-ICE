@@ -3,7 +3,7 @@ These are the diagrams I have found noting TR point
 
 
 ### What to wire
-wire all points needed for funciontion besides mechacon dvd/cd points.
+wire all points needed for function besides mechacon dvd/cd points.
 | Version | PAL/USA | JPN |
 |---|---|---|
 | v1-8 |  ABI | ABHI |
