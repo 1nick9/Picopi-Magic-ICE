@@ -165,6 +165,9 @@ Timing constants are in `include/config.h`, pin maps in `include/boards/`.
 
 ## Stop SCEx after a while
 
+EDIT:
+This is experimental config to try and narrow down cause of lens fit on v12, further to below 40 is hit n miss some games booting. some fit prelogo and after. still for the game worked as intended showed cause area is constant flood scex v12 doesn't like least with ps1drv patches currently.
+
 Useful for v12 where lens fits in ps1 mode running ps1, guess seemed to pay off the v12 doesn't like constant scex flood. 40 is what set in test n run fine, till scex burst stops lens will fit. Play with values for your use. Perhaps useful for v3 as noted same alike lens fit with ice (Unable to test currently). Can be set for any model use.
 
 The SX28 sends SCEx for ever once the PS1 logo is patched. `-DICE_PS1_SCEX_STOP_BURSTS=40`
