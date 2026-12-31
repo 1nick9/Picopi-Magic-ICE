@@ -66,8 +66,9 @@ Hold BOOTSEL, plug in USB, copy the `.uf2` to the drive that appears.
 - `_nodebug`: **use this for a normal install.**
 - `_debug`: USB serial log, for testing. Logging can slow the CPU enough to
   miss a patch.
-- The YD-RP2040 files are built for 4 MB flash and also fit 16 MB boards.
+- The YD-RP2040 and Pro Micro files are built for 4 MB flash and also fit 16 MB boards.
 - All have NTSC PS1 Y-fix on and the H2O dev1 patch.
+
 
 ## Wiring
 
@@ -88,6 +89,38 @@ Letters are the usual Magic ICE / H2O install points.
 | RST | GP26 | GP10 |
 | Z (eject) | GP27 | GP11 |
 | S (SCEx) | GP28 | GP12 |
+
+**RP2040 Pro Micro (builds 3.2):** GP0-GP7 are the BIOS data lines and GP8-GP15
+are the mechacon block, so B, G, H and I each get two GPIOs.
+
+| Point | Pro Micro |
+|---|---|
+| V U T Q P O N M (BIOS D0-D7) | GP0-GP7 |
+| B | GP8 + GP9 |
+| G | GP10 + GP11 |
+| H | GP12 + GP13 |
+| I | GP14 + GP15 |
+| W (BIOS /CE) | GP16 |
+| R (BIOS /OE) | GP21 |
+| A (direct), or flip-flop /1Q | GP23 |
+| Flip-flop /1R | GP20 |
+| F (to TR) | GP22 |
+| Y-fix bridge (to GND) | GP26 |
+| RST | GP27 |
+| Z (eject) | GP28 |
+| S (SCEx) | GP29 |
+| region JPN / USA bridges (to GND) | GP18 / GP24 (inner pads by the RESET button) |
+| status LED | GP17 (on board) |
+
+Join both GPIOs of a pair to the one console point (GP10 and GP11 are the two
+corners at the USB end, so G needs a short wire between them). The map is for
+the Pro Micro board that has pads for GP0-GP16, GP18 and GP20-GP29 (GP17 is its
+LED); it is not the SparkFun Pro Micro RP2040, which has no GP10-GP15. The pins
+are in `include/boards/ice_board_rp2040_promicro.h` if you need to move one.
+Flash is set to 4 MB (`boards/rp2040_promicro.h`, or
+`-DRP2040_PROMICRO_FLASH_MB=16` for a 16 MB board); the same firmware runs on
+both. With `ICE_MECH_PAIRS=OFF` the lines are GP8-GP11 only.
+`ICE_MECH_PARALLEL` is not available on this board.
 
 **Tiny, Dragon 1 and 2 (paralleled):** join GP10 and GP11 to console **B**,
 and GP13 and GP14 to console **I**. GP12 goes to G. Console F and H are not
