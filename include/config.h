@@ -3,7 +3,7 @@
  *            "H2O-Improved" / Magic ICE Final (SX28 build).
  *
  * Pin numbers live in include/boards/ice_board_<board>.h, chosen with
- * -DICE_BOARD=<board> in CMake (pico | waveshare_rp2040_tiny | yd_rp2040),
+ * -DICE_BOARD=<board> in CMake (pico | waveshare_rp2040_tiny | yd_rp2040 | rp2040_promicro),
  * or by defining one ICE_BOARD_* macro below by hand.
  *
  * Original SX28 build being ported (see CMakeLists.txt):
@@ -20,6 +20,8 @@
 #include "boards/ice_board_waveshare_rp2040_tiny.h"
 #elif defined(ICE_BOARD_YD_RP2040)
 #include "boards/ice_board_yd_rp2040.h"
+#elif defined(ICE_BOARD_RP2040_PROMICRO)
+#include "boards/ice_board_rp2040_promicro.h"
 #else   /* ICE_BOARD_PICO, or nothing selected */
 #include "boards/ice_board_pico.h"
 #endif
