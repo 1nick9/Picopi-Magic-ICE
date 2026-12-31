@@ -41,6 +41,11 @@ endif()
 #        DIRECT: A GP22          flip-flop: /1Q GP22, /1R GP26
 #     3.1) Pico or YD-RP2040 or alike recommended for setting region jumpers
 #          -DICE_REGION_JUMPERS=ON -DICE_YFIX_JUMPER=ON
+#     3.2) RP2040 Pro Micro clone (pins in include/boards/ice_board_rp2040_promicro.h):
+#          as 3 / 3.1 with -DICE_BOARD=rp2040_promicro.  BIOS D0-D7 GP0-7, mechacon pairs
+#          B GP8+9  G GP10+11  H GP12+13  I GP14+15, CE GP16, OE GP21, A GP23, F=TR GP22,
+#          Y-fix GP26, RST GP27, eject GP28, SCEx GP29, region JPN GP18 / USA GP24, LED GP17.
+#          4 MB flash by default, -DRP2040_PROMICRO_FLASH_MB=16 for 16 MB.
 #   Solder bridges: v14 region, and JPN v7/v8 (2002 BIOS).  Others unaffected.  pico / yd_rp2040:
 #   pin 34 (GP28) to pin 33 (GND) = USA,  pin 33 to pin 32 (GP27) = JPN,
 #   none = PAL
@@ -58,9 +63,10 @@ endif()
 # ===== SETTINGS ==============================================================
 
 # --- board ---
-set(ICE_BOARD "yd_rp2040" CACHE STRING "Target board: pico, waveshare_rp2040_tiny, yd_rp2040")
-set_property(CACHE ICE_BOARD PROPERTY STRINGS pico waveshare_rp2040_tiny yd_rp2040)
+set(ICE_BOARD "yd_rp2040" CACHE STRING "Target board: pico, waveshare_rp2040_tiny, yd_rp2040, rp2040_promicro")
+set_property(CACHE ICE_BOARD PROPERTY STRINGS pico waveshare_rp2040_tiny yd_rp2040 rp2040_promicro)
 set(YD_RP2040_FLASH_MB "" CACHE STRING "YD-RP2040 flash in MB, 4 or 16 (empty = boards/yd_rp2040.h)")
+set(RP2040_PROMICRO_FLASH_MB "" CACHE STRING "RP2040 Pro Micro flash in MB, default 4 (empty = boards/rp2040_promicro.h)")
 
 # --- how the mechacon "A" strobe comes in ---
 # DIRECT = straight to a GPIO.  FLIPFLOP = A -> 74HC73 CLK, /1Q and /1R to GPIOs.
@@ -170,8 +176,23 @@ elseif(ICE_BOARD STREQUAL "yd_rp2040")
         math(EXPR _yd_bytes "${_yd_mb} * 1024 * 1024")
         set(PICO_FLASH_SIZE_BYTES ${_yd_bytes})
     endif()
+elseif(ICE_BOARD STREQUAL "rp2040_promicro")
+    # boards/rp2040_promicro.h is not part of the SDK (flash size: 4 MB default)
+    list(APPEND PICO_BOARD_HEADER_DIRS ${CMAKE_CURRENT_LIST_DIR}/boards)
+    set(PICO_BOARD rp2040_promicro CACHE STRING "" FORCE)
+    set(ICE_BOARD_DEF ICE_BOARD_RP2040_PROMICRO)
+    if(NOT RP2040_PROMICRO_FLASH_MB STREQUAL "")
+        math(EXPR _pm_bytes "${RP2040_PROMICRO_FLASH_MB} * 1024 * 1024")
+        set(PICO_FLASH_SIZE_BYTES ${_pm_bytes})
+    else()
+        file(STRINGS ${CMAKE_CURRENT_LIST_DIR}/boards/rp2040_promicro.h _pm_line
+             REGEX "^#define RP2040_PROMICRO_FLASH_MB[ \t]+[0-9]+")
+        string(REGEX MATCH "[0-9]+$" _pm_mb "${_pm_line}")
+        math(EXPR _pm_bytes "${_pm_mb} * 1024 * 1024")
+        set(PICO_FLASH_SIZE_BYTES ${_pm_bytes})
+    endif()
 else()
-    message(FATAL_ERROR "ICE_BOARD must be pico, waveshare_rp2040_tiny or yd_rp2040")
+    message(FATAL_ERROR "ICE_BOARD must be pico, waveshare_rp2040_tiny, yd_rp2040 or rp2040_promicro")
 endif()
 
 # ---- find the SDK / toolchain when neither the VS Code extension block above
@@ -248,6 +269,9 @@ endfunction()
 ice_define(${ICE_BOARD_DEF}=1 SYS_CLOCK_KHZ=${SYS_CLOCK_KHZ} BIOS_QUALIFY=BIOS_QUALIFY_${BIOS_QUALIFY})
 if(ICE_BOARD STREQUAL "yd_rp2040")
     ice_value(YD_RP2040_FLASH_MB YD_RP2040_FLASH_MB)
+endif()
+if(ICE_BOARD STREQUAL "rp2040_promicro")
+    ice_value(RP2040_PROMICRO_FLASH_MB RP2040_PROMICRO_FLASH_MB)
 endif()
 if(MECH_OE_MODE STREQUAL "FLIPFLOP")
     ice_define(MECH_OE_FLIPFLOP=1)
